@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>SMMP Company — Modern Bilingual HTML Template</title>
+<meta name="description" content="SMMP Company — Modern, responsive, bilingual (FA/EN) HTML + CSS template with dark/light theme, portfolio, pricing, testimonials and contact form." />
+<meta name="keywords" content="SMMP, web design, web development, responsive, bilingual, Persian, English" />
+<meta name="author" content="Sied Mohammadmahdy Pashayy" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Favicon simple -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236ee7ff'/><text x='50' y='58' font-size='42' text-anchor='middle' fill='%230b1220' font-family='Arial'>SM</text></svg>">
+
+<!-- ========== STYLES — part 1/3 ========== -->
+<style>
+/* Design tokens */
+:root{
+  --bg: #0b1220;
+  --panel: #0f1724;
+  --muted: #9aa6b2;
+  --text: #e6eef6;
+  --accent: #6ee7ff;
+  --accent-2: #8b5cf6;
+  --glass: rgba(255,255,255,0.04);
+  --radius: 14px;
+  --max: 1200px;
+  --gap: 18px;
+  --shadow: 0 14px 40px rgba(2,6,23,0.6);
+  --success: #22c55e;
+  --danger: #ef4444;
+  --transition: 220ms cubic-bezier(.2,.9,.2,1);
+  --font-fa: 'Vazirmatn', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-en: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Light theme override */
+html[data-theme="light"]{
+  --bg: #f7fafc;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --text: #0b1220;
+  --accent: #0066ff;
+  --accent-2: #7c3aed;
+  --glass: rgba(13,19,30,0.03);
+  --shadow: 0 8px 30px rgba(16,24,40,0.06);
+}
+
+/* Base reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: var(--font-fa);
+  background:
+    radial-gradient(700px 400px at 10% 0%, rgba(139,92,246,0.06), transparent 20%),
+    radial-gradient(900px 500px at 100% 5%, rgba(110,231,255,0.04), transparent 25%),
+    var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  transition: background var(--transition), color var(--transition);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:var(--max);margin-inline:auto;padding:0 20px}
+
+/* Utilities */
+.row{display:flex;gap:var(--gap);align-items:center}
+.col{flex:1}
+.chip{display:inline-block;padding:.28rem .65rem;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600;font-size:.88rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:.6rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);cursor:pointer;transition:transform .18s, box-shadow .18s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--panel);border:none;font-weight:700}
+
+/* Accessibility */
+:focus{outline: 3px solid rgba(110,231,255,0.16);outline-offset:3px}
+
+/* Header basics */
+header.site-header{position:sticky;top:12px;z-index:80;padding:12px 0;background:transparent}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--panel);box-shadow:var(--shadow)}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-title{font-weight:800;font-size:.98rem}
+.brand-sub{font-size:.78rem;color:var(--muted)}
+  </style>
+  <!-- ========== STYLES — part 2/3 ========== -->
+<style>
+/* Desktop nav */
+nav.main-nav{display:flex;gap:12px;align-items:center}
+nav.main-nav a{padding:.5rem .75rem;border-radius:10px;color:var(--text);transition:background var(--transition)}
+nav.main-nav a:hover{background:var(--glass)}
+
+/* Controls */
+.controls{display:flex;gap:8px;align-items:center}
+.control{background:var(--glass);border-radius:10px;padding:.45rem .6rem;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+.hide-mobile{display:inline-flex}
+
+/* Burger button */
+.burger{display:none;width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);display:grid;place-items:center;cursor:pointer}
+.burger i{display:block;width:18px;height:2px;background:var(--text);position:relative}
+.burger i::before,.burger i::after{content:'';position:absolute;left:0;right:0;height:2px;background:var(--text)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+
+/* Mobile drawer */
+.mobile-drawer{
+  position:fixed;right:18px;left:18px;bottom:18px;padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);box-shadow:0 30px 80px rgba(2,6,23,0.6);
+  transform:translateY(12px);opacity:0;pointer-events:none;transition:all .28s;backdrop-filter: blur(8px)
+}
+.mobile-drawer.open{transform:none;opacity:1;pointer-events:auto}
+.mobile-nav{display:flex;flex-direction:column;gap:10px}
+.mobile-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:60px 0}
+.hero-panel{padding:26px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.04);box-shadow:var(--shadow)}
+.chip.lead{font-size:.9rem}
+.title{font-size:clamp(28px,4.6vw,48px);margin:12px 0 8px;line-height:1.05}
+.subtitle{color:var(--muted);margin-bottom:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.mock{
+  height:360px;border-radius:18px;background:
+  linear-gradient(135deg, rgba(110,231,255,0.06), rgba(139,92,246,0.04)),
+  url('https://picsum.photos/900/700') center/cover no-repeat;border:1px solid rgba(255,255,255,0.04)
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{padding:12px;border-radius:12px;background:var(--panel);text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.stat b{display:block;font-size:1.1rem}
+
+/* Sections & grids */
+section{padding:64px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.grid{display:grid;gap:18px}
+.services-grid{grid-template-columns:repeat(3,1fr)}
+.card{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,6,23,0.45);transition:transform var(--transition)}
+.card:hover{transform:translateY(-8px)}
+.card-head{display:flex;align-items:center;gap:12px}
+.icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--panel);font-weight:800}
+
+/* Portfolio */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);background:var(--panel);transition:transform var(--transition)}
+.tile:hover{transform:translateY(-6px)}
+.tile .thumb{height:180px;background-size:cover;background-position:center}
+.tile .meta{padding:12px}
+
+/* Pricing */
+.pricing-grid{grid-template-columns:repeat(3,1fr)}
+.price-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+.price-card.featured{transform:translateY(-6px);box-shadow:0 20px 50px rgba(2,6,23,0.55)}
+.price-amount{font-weight:800;font-size:1.45rem;margin:10px 0}
+
+/* Team */
+.team-grid{grid-template-columns:repeat(4,1fr)}
+.member{padding:16px;border-radius:12px;text-align:center;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+.avatar{width:96px;height:96px;border-radius:999px;margin-inline:auto;background-size:cover;background-position:center;margin-bottom:8px}
+
+/* Scroll to top button */
+.scroll-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  z-index: 100;
+}
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  transform: translateY(-5px);
+}
+
+/* Loading spinner */
+.loader {
+  display: none;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: var(--text);
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 10px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animation classes */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cursor for typing effect */
+.typed-cursor {
+  opacity: 1;
+  animation: blink 0.7s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+</style>
+<!-- ========== STYLES — part 3/3 ========== -->
+<style>
+/* Testimonials (CSS carousel) */
+.testi-wrap{position:relative;overflow:hidden;border-radius:12px}
+.testi-track{display:flex;gap:12px;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.testimonial{min-width:100%;padding:24px;background:var(--panel);border:1px solid rgba(255,255,255,0.03)}
+.testi-nav{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+/* Contact */
+.contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+input:focus,textarea:focus{outline:2px solid rgba(110,231,255,0.12);border-color:transparent}
+
+/* Footer */
+footer.site-footer{padding:40px 0;border-top:1px solid rgba(255,255,255,0.02)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Animations */
+@keyframes float-up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.hero-panel,.card,.tile,.testimonial{animation:float-up .6s cubic-bezier(.2,.9,.2,1) both}
+
+/* Responsive */
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  nav.main-nav{display:none}
+  .burger{display:grid}
+  .topbar{padding:8px}
+  .work-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .hero{padding:28px 0}
+  .form-row{grid-template-columns:1fr}
+  .hide-mobile{display:none}
+  .mobile-only{display:block}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+  <!-- Scroll to top button -->
+  <div class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</div>
+
+  <!-- container top spacing -->
+<div class="container" style="padding-top:12px">
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="topbar">
+      <div class="brand" role="img" aria-label="SMMP Company">
+        <div class="logo" aria-hidden="true">SM</div>
+        <div class="brand-text">
+          <div class="brand-title">SMMP <span style="opacity:.7;font-weight:400">Company</span></div>
+          <div class="brand-sub">Design · Web · Apps</div>
+        </div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link">خانه</a>
+        <a href="#services" class="nav-link">خدمات</a>
+        <a href="#portfolio" class="nav-link">نمونه‌کار</a>
+        <a href="#pricing" class="nav-link">قیمت</a>
+        <a href="#contact" class="nav-link">تماس</a>
+        <a href="./سفارش.html" class="nav-link">ثبت سفارش</a>
+        
+        
+      </nav>
+
+      <!-- controls -->
+      <div class="controls" role="group" aria-label="site controls">
+        <button id="langBtn" class="control" aria-pressed="false" title="Change language">FA / EN</button>
+        <button id="themeBtn" class="control" aria-pressed="false" title="Toggle theme">🌓</button>
+        <a href="#contact" class="btn primary hide-mobile">شروع همکاری</a>
+        <button id="burgerBtn" class="burger" aria-expanded="false" aria-controls="mobileMenu" title="منو">
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobileMenu" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-link">خانه</a>
+        <a href="#services" class="mobile-link">خدمات</a>
+        <a href="#portfolio" class="mobile-link">نمونه‌کار</a>
+        <a href="#pricing" class="mobile-link">قیمت</a>
+        <a href="#contact" class="mobile-link">تماس</a>
+        <a href="./سفارش.html" class="mobile-link">ثبت سفارش</a>
+      </nav>
+      <div class="mobile-actions">
+        <button id="langBtnMobile" class="btn">EN / FA</button>
+        <a href="#contact" class="btn primary">درخواست</a>
+      </div>
+    </div>
+  </header>
+                                                                                </div>
+                                           <!-- MAIN -->
+<main id="main" role="main">
+  <!-- HERO (Persian by default) -->
+  <section id="home" class="container hero" data-lang="fa">
+    <div class="hero-panel">
+      <div class="chip lead">طراحی وب · رابط کاربری · امنیت</div>
+      <h1 class="title" id="typing-title">سایت حرفه‌ای، مدرن و کاملاً واکنش‌گرا</h1>
+      <p class="subtitle">ترکیب تجربه کاربری، سرعت و سئو — برای دیده شدن بهتر برند شما.</p>
+
+      <div class="hero-ctas" style="margin-top:16px">
+        <a href="#contact" class="btn primary">درخواست مشاوره</a>
+        <a href="#portfolio" class="btn">دیدن نمونه‌کار</a>
+      </div>
+
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><b>+12</b><small class="muted">پروژه</small></div>
+        <div class="stat"><b>98%</b><small class="muted">رضایت</small></div>
+        <div class="stat"><b>&lt;2s</b><small class="muted">LCP</small></div>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true" title="project visual"></div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">خدمات ما</h2>
+      <div class="chip fade-in">HTML • CSS • UX</div>
+    </div>
+
+    <div class="grid services-grid">
+      <article class="card fade-in">
+        <div class="card-head">
+          <div class="icon">UI</div>
+          <div>
+            <h3>طراحی رابط کاربری</h3>
+            <p class="muted">طراحی مینیمال، دسترسی‌پذیر و واکنش‌گرا.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in">
+        <div class="card-head">
+          <div class="icon">⚡</div>
+          <div>
+            <h3>عملکرد و سئو</h3>
+            <p class="muted">مارک‌آپ معنایی و بهینه‌سازی سرعت بارگذاری.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card fade-in">
+        <div class="card-head">
+          <div class="icon">🌐</div>
+          <div>
+            <h3>چندزبانه و RTL</h3>
+            <p class="muted">پشتیبانی کامل از RTL/LTR بدون وابستگی.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- Portfolio -->
+  <section id="portfolio" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">نمونه‌کارها</h2>
+      <a class="btn fade-in" href="#contact">درخواست مشابه</a>
+    </div>
+
+    <div class="work-grid">
+      <article class="tile fade-in">
+        <div class="thumb" style="background-image:url('https://picsum.photos/seed/smmp1/1200/800')"></div>
+        <div class="meta tile-meta"><strong>SMMP Company</strong><p class="muted">سایت خدمات و طراحی</p></div>
+      </article>
+
+      <article class="tile fade-in">
+        <div class="thumb" style="background-image:url('https://picsum.photos/seed/taleb/1200/800')"></div>
+        <div class="meta tile-meta"><strong>Taleb Coffee</strong><p class="muted">فروشگاه دو زبانه</p></div>
+      </article>
+
+      <article class="tile fade-in">
+        <div class="thumb" style="background-image:url('https://picsum.photos/seed/landing/1200/800')"></div>
+        <div class="meta tile-meta"><strong>Landing Pro</strong><p class="muted">لندینگ مارکتینگ</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">درباره ما</h2>
+      <div class="chip fade-in">تجربه • تخصص • کیفیت</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 400px; align-items:center; gap:24px">
+      <div>
+        <h3 class="fade-in">ما که هستیم؟</h3>
+        <p class="muted fade-in">تیم SMMP با تمرکز بر طراحی زیبا، کدنویسی بهینه و بهبود تجربهٔ کاربری، پروژه‌های متنوعی را برای کسب‌وکارها تولید کرده است. هدف ما طراحی‌ وب‌سایت‌هایی است که هم زیبا باشند و هم عملکرد عالی داشته باشند.</p>
+        <ul style="margin-top:12px;color:var(--muted)" class="fade-in">
+          <li>طراحی واکنش‌گرا</li>
+          <li>بهینه‌سازی سرعت و سئو</li>
+          <li>پشتیبانی چندزبانه و RTL</li>
+        </ul>
+      </div>
+      <div style="text-align:center" class="fade-in">
+        <div style="width:220px;height:220px;border-radius:12px;margin-inline:auto;background-image:url('https://picsum.photos/seed/team/400/400');background-size:cover;background-position:center;border:1px solid rgba(255,255,255,0.04)"></div>
+        <div style="margin-top:12px;color:var(--muted)">SMMP — حرفه‌ای در طراحی و توسعه</div>
+      </div>
+    </div>
+  </section>
+  <!-- Team -->
+  <section id="team" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">تیم ما</h2>
+      <div class="chip fade-in">متخصصان</div>
+    </div>
+
+    <div class="grid team-grid">
+      <div class="member fade-in">
+        <div class="avatar" style="background-image:url('https://picsum.photos/seed/m1/200/200')"></div>
+        <strong>محمدمهدی</strong>
+        <div class="muted">طراح ارشد / بنیان‌گذار</div>
+        <div style="margin-top:10px"><a class="btn" href="bbbbb.html">پروفایل</a></div>
+      </div>
+
+      <div class="member fade-in">
+        <div class="avatar" style="background-image:url('https://picsum.photos/seed/m2/200/200')"></div>
+        <strong>علی</strong>
+        <div class="muted">توسعه‌دهنده فرانت‌اند</div>
+        <div style="margin-top:10px"><a class="btn" href="llllll.html">پروفایل</a></div>
+      </div>
+
+      <div class="member fade-in">
+        <div class="avatar" style="background-image:url('https://picsum.photos/seed/m3/200/200')"></div>
+        <strong>سارا</strong>
+        <div class="muted">طراح رابط</div>
+        <div style="margin-top:10px"><a class="btn" href="staff3.html">پروفایل</a></div>
+      </div>
+
+      <div class="member fade-in">
+        <div class="avatar" style="background-image:url('https://picsum.photos/seed/m4/200/200')"></div>
+        <strong>مهندس</strong>
+        <div class="muted">توسعه‌دهنده بک‌اند</div>
+        <div style="margin-top:10px"><a class="btn" href="staff4.html">پروفایل</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">پلن‌ها</h2>
+      <div class="chip fade-in">قیمت‌گذاری شفاف</div>
+    </div>
+
+    <div class="grid pricing-grid">
+      <div class="price-card fade-in">
+        <div class="price-type">پایه</div>
+        <div class="price-amount">۲۹۹M</div>
+        <ul class="muted">
+          <li>یک صفحه لندینگ</li>
+          <li>واکنش‌گرا</li>
+          <li>سئو پایه</li>
+        </ul>
+        <div style="margin-top:12px"><a class="btn" href="#contact">انتخاب</a></div>
+      </div>
+
+      <div class="price-card featured fade-in">
+        <div class="price-type">حرفه‌ای</div>
+        <div class="price-amount">۶۹۹M</div>
+        <ul class="muted">
+          <li>تا ۵ صفحه</li>
+          <li>فرم تماس</li>
+          <li>تم تاریک/روشن</li>
+        </ul>
+        <div style="margin-top:12px"><a class="btn primary" href="#contact">محبوب</a></div>
+      </div>
+
+      <div class="price-card fade-in">
+        <div class="price-type">سفارشی</div>
+        <div class="price-amount">توافقی</div>
+        <ul class="muted">
+          <li>طراحی اختصاصی</li>
+          <li>برندینگ</li>
+          <li>پشتیبانی</li>
+        </ul>
+        <div style="margin-top:12px"><a class="btn" href="#contact">درخواست</a></div>
+      </div>
+    </div>
+  </section>
+  <!-- Testimonials -->
+  <section id="testimonials" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">نظرات مشتریان</h2>
+      <div class="chip fade-in">رضایت مشتریان</div>
+    </div>
+
+    <div class="testi-wrap">
+      <div class="testi-track" id="testiTrack">
+        <div class="testimonial">
+          <p>"کار با SMMP بسیار لذت‌بخش و حرفه‌ای بود — سرعت انجام پروژه و توجه به جزئیات عالی بود."</p>
+          <div class="muted">— علی، مدیر محصول</div>
+        </div>
+        <div class="testimonial">
+          <p>"طراحی واکنش‌گرا و تمیز، سایت ما سرعت بسیار خوبی پیدا کرد و مشتریان افزایش یافتند."</p>
+          <div class="muted">— نسرین، صاحب فروشگاه</div>
+        </div>
+        <div class="testimonial">
+          <p>"پروسه تحویل سریع و پشتیبانی بعد از تحویل دقیقاً چیزی بود که می‌خواستیم."</p>
+          <div class="muted">— بابک، مدیر مارکتینگ</div>
+        </div>
+      </div>
+
+      <div class="testi-nav" id="testiNav">
+        <button class="btn" data-index="0">1</button>
+        <button class="btn" data-index="1">2</button>
+        <button class="btn" data-index="2">3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container" data-lang="fa">
+    <div class="section-head">
+      <h2 class="fade-in">تماس با ما</h2>
+      <div class="muted fade-in">ایمیل: info@smmpcompany.com</div>
+    </div>
+
+    <form class="contact-card" id="contactForm" onsubmit="return false">
+      <div class="form-row">
+        <input type="text" id="name" placeholder="نام کامل" required class="fade-in">
+        <input type="email" id="email" placeholder="ایمیل" required class="fade-in">
+      </div>
+      <input type="text" id="subject" placeholder="موضوع" class="fade-in">
+      <textarea id="message" rows="6" placeholder="پیام شما" class="fade-in"></textarea>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:12px" class="fade-in">
+        <button class="btn primary" id="sendBtn" type="submit">
+          <div class="loader" id="formLoader"></div>
+          ارسال پیام
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand" style="display:flex;align-items:center;gap:12px">
+        <div class="logo small" style="width:40px;height:40px;border-radius:10px;display:grid;place-items:center">SM</div>
+        <div>
+          <div style="font-weight:700">SMMP <span style="font-weight:400;opacity:.8">Company</span></div>
+          <small class="muted">© <span id="cyear">2025</span></small>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="chip" href="#">TG</a>
+        <a class="chip" href="#">GH</a>
+        <a class="chip" href="#">IG</a>
+      </div>
+    </div>
+  </footer>
+</main>
+<!-- =================== JS (embedded) =================== -->
+<script>
+(function(){
+  const html = document.documentElement;
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const langBtn = document.getElementById('langBtn');
+  const langBtnMobile = document.getElementById('langBtnMobile');
+  const themeBtn = document.getElementById('themeBtn');
+  const testiTrack = document.getElementById('testiTrack');
+  const testiNav = document.getElementById('testiNav');
+  const sendBtn = document.getElementById('sendBtn');
+  const formLoader = document.getElementById('formLoader');
+  const cyear = document.getElementById('cyear');
+  const scrollTopBtn = document.getElementById('scrollTop');
+  const typingTitle = document.getElementById('typing-title');
+
+  if(cyear) cyear.textContent = new Date().getFullYear();
+
+  // initial state
+  let state = {
+    lang: localStorage.getItem('smmp_lang') || 'fa',
+    theme: localStorage.getItem('smmp_theme') || 'dark'
+  };
+
+  function applyLang(lang){
+    state.lang = lang;
+    localStorage.setItem('smmp_lang', lang);
+    // dir & lang attributes
+    if(lang==='en'){ 
+      html.lang='en'; 
+      html.dir='ltr'; 
+      html.style.fontFamily = "Poppins, var(--font-fa)"; 
+      
+      // Update text content for English
+      document.querySelectorAll('a[href="#home"]').forEach(el => el.textContent = 'Home');
+      document.querySelectorAll('a[href="#services"]').forEach(el => el.textContent = 'Services');
+      document.querySelectorAll('a[href="#portfolio"]').forEach(el => el.textContent = 'Portfolio');
+      document.querySelectorAll('a[href="#pricing"]').forEach(el => el.textContent = 'Pricing');
+      document.querySelectorAll('a[href="#contact"]').forEach(el => el.textContent = 'Contact');
+      
+      document.querySelector('.brand-sub').textContent = 'Design · Web · Apps';
+      document.querySelector('.hero-ctas .btn.primary').textContent = 'Request Consultation';
+      document.querySelector('.hero-ctas .btn:not(.primary)').textContent = 'View Portfolio';
+      
+      // Update hero text
+      if (typingTitle) {
+        typingTitle.textContent = '';
+        startTypingEffect('Professional, Modern & Fully Responsive Website', typingTitle);
+      }
+    }
+    else { 
+      html.lang='fa'; 
+      html.dir='rtl'; 
+      html.style.fontFamily = "Vazirmatn, var(--font-en)"; 
+      
+      // Update text content for Farsi
+      document.querySelectorAll('a[href="#home"]').forEach(el => el.textContent = 'خانه');
+      document.querySelectorAll('a[href="#services"]').forEach(el => el.textContent = 'خدمات');
+      document.querySelectorAll('a[href="#portfolio"]').forEach(el => el.textContent = 'نمونه‌کار');
+      document.querySelectorAll('a[href="#pricing"]').forEach(el => el.textContent = 'قیمت');
+      document.querySelectorAll('a[href="#contact"]').forEach(el => el.textContent = 'تماس');
+      
+      document.querySelector('.brand-sub').textContent = 'Design · Web · Apps';
+      document.querySelector('.hero-ctas .btn.primary').textContent = 'درخواست مشاوره';
+      document.querySelector('.hero-ctas .btn:not(.primary)').textContent = 'دیدن نمونه‌کار';
+      
+      // Update hero text
+      if (typingTitle) {
+        typingTitle.textContent = '';
+        startTypingEffect('سایت حرفه‌ای، مدرن و کاملاً واکنش‌گرا', typingTitle);
+      }
+    }
+    
+    if(langBtn) langBtn.setAttribute('aria-pressed', lang==='en');
+    if(langBtnMobile) langBtnMobile.textContent = lang==='en' ? 'FA / EN' : 'EN / FA';
+  }
+
+  function applyTheme(theme){
+    state.theme = theme;
+    localStorage.setItem('smmp_theme', theme);
+    if(theme==='light') html.setAttribute('data-theme','light'); 
+    else html.removeAttribute('data-theme');
+    
+    if(themeBtn) themeBtn.setAttribute('aria-pressed', theme==='light');
+    themeBtn.textContent = theme === 'light' ? '🌙' : '🌞';
+  }
+
+  // Typing effect for the main title
+  function startTypingEffect(text, element) {
+    let i = 0;
+    const speed = 80;
+    const cursor = '<span class="typed-cursor">|</span>';
+    
+    function typeWriter() {
+      if (i < text.length) {
+        element.innerHTML = text.substring(0, i+1) + cursor;
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        element.innerHTML = text + cursor;
+      }
+    }
+    
+    typeWriter();
+  }
+
+  // Scroll to top functionality
+  function toggleScrollTopButton() {
+    if (window.scrollY > 300) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  }
+
+  // Scroll animation for elements
+  function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach(element => {
+      const elementTop = element.getBoundingClientRect().top;
+      const elementVisible = 150;
+      
+      if (elementTop < window.innerHeight - elementVisible) {
+        element.classList.add('visible');
+      }
+    });
+    
+    toggleScrollTopButton();
+  }
+
+  // init
+  applyLang(state.lang);
+  applyTheme(state.theme);
+  
+  // Start typing effect
+  if (typingTitle) {
+    const initialText = state.lang === 'fa' 
+      ? 'سایت حرفه‌ای، مدرن و کاملاً واکنش‌گرا' 
+      : 'Professional, Modern & Fully Responsive Website';
+    startTypingEffect(initialText, typingTitle);
+  }
+
+  // events
+  if(langBtn) langBtn.addEventListener('click', ()=> applyLang(state.lang==='fa' ? 'en' : 'fa'));
+  if(langBtnMobile) langBtnMobile.addEventListener('click', ()=> applyLang(state.lang==='fa' ? 'en' : 'fa'));
+  if(themeBtn) themeBtn.addEventListener('click', ()=> applyTheme(state.theme==='dark' ? 'light' : 'dark'));
+
+  // mobile drawer
+  function toggleMobile(force){
+    const open = mobileMenu.classList.contains('open');
+    const willOpen = (typeof force==='boolean') ? force : !open;
+    if(willOpen){ 
+      mobileMenu.classList.add('open'); 
+      mobileMenu.setAttribute('aria-hidden','false'); 
+      burger.setAttribute('aria-expanded','true'); 
+      document.body.style.overflow='hidden'; 
+    }
+    else { 
+      mobileMenu.classList.remove('open'); 
+      mobileMenu.setAttribute('aria-hidden','true'); 
+      burger.setAttribute('aria-expanded','false'); 
+      document.body.style.overflow=''; 
+    }
+  }
+  if(burger) burger.addEventListener('click', ()=> toggleMobile());
+
+  document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click', ()=> toggleMobile(false)));
+
+  document.addEventListener('keydown', (e)=> { if(e.key==='Escape' && mobileMenu.classList.contains('open')) toggleMobile(false); });
+
+  // testimonials carousel (index-based)
+  let testiIndex = 0;
+  const testiCount = testiTrack ? testiTrack.children.length : 0;
+  function showTesti(i){
+    if(!testiTrack) return;
+    testiIndex = (i + testiCount) % testiCount;
+    testiTrack.style.transform = `translateX(-${testiIndex * 100}%)`;
+    if(testiNav) testiNav.querySelectorAll('button').forEach(b=> b.classList.remove('active'));
+    if(testiNav) { const b = testiNav.querySelector(`button[data-index="${testiIndex}"]`); if(b) b.classList.add('active'); }
+  }
+  if(testiNav){
+    testiNav.querySelectorAll('button').forEach(btn=> btn.addEventListener('click', ()=> showTesti(Number(btn.dataset.index))));
+  }
+  let testiTimer = setInterval(()=> showTesti(testiIndex + 1), 6000);
+  const testiWrap = document.querySelector('.testi-wrap');
+  if(testiWrap){ testiWrap.addEventListener('mouseenter', ()=> clearInterval(testiTimer)); testiWrap.addEventListener('mouseleave', ()=> { testiTimer = setInterval(()=> showTesti(testiIndex + 1), 6000); }); }
+  showTesti(0);
+
+  // contact form (front-end validation only)
+  if(sendBtn){
+    sendBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      
+      if(!name || !email || !msg){ 
+        alert(state.lang==='fa' ? 'لطفاً نام، ایمیل و پیام را وارد کنید.' : 'Please fill name, email and message.'); 
+        return; 
+      }
+      
+      // Show loading spinner
+      formLoader.style.display = 'inline-block';
+      sendBtn.disabled = true;
+      
+      // Simulate form submission
+      setTimeout(() => {
+        alert(state.lang==='fa' ? 'پیام شما ثبت شد — (ارسال شبیه‌سازی شده).' : 'Your message has been noted — (send simulated).');
+        document.getElementById('contactForm').reset();
+        formLoader.style.display = 'none';
+        sendBtn.disabled = false;
+      }, 1500);
+    });
+  }
+
+  // Scroll to top functionality
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    window.addEventListener('scroll', toggleScrollTopButton);
+  }
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  // Initialize scroll animations
+  window.addEventListener('scroll', handleScrollAnimation);
+  window.addEventListener('load', handleScrollAnimation);
+  
+  // Trigger initial animation check
+  setTimeout(handleScrollAnimation, 100);
+
+  // expose API
+  window.SMMP = { applyLang, applyTheme, toggleMobile, showTesti };
+})();
+</script>
+</body>
+</html>
